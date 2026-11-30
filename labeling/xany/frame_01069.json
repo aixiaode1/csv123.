@@ -1,0 +1,296 @@
+{
+ "version": "2.4.0",
+ "flags": {},
+ "shapes": [
+  {
+   "label": "岸壁",
+   "points": [
+    [
+     398,
+     871
+    ]
+   ],
+   "group_id": null,
+   "shape_type": "point",
+   "flags": {},
+   "description": "c33053"
+  },
+  {
+   "label": "植被",
+   "points": [
+    [
+     517,
+     768
+    ]
+   ],
+   "group_id": null,
+   "shape_type": "point",
+   "flags": {},
+   "description": "c33054"
+  },
+  {
+   "label": "植被",
+   "points": [
+    [
+     587,
+     796
+    ]
+   ],
+   "group_id": null,
+   "shape_type": "point",
+   "flags": {},
+   "description": "c33055"
+  },
+  {
+   "label": "未标",
+   "points": [
+    [
+     564,
+     753
+    ]
+   ],
+   "group_id": null,
+   "shape_type": "point",
+   "flags": {},
+   "description": "c33056"
+  },
+  {
+   "label": "岸壁",
+   "points": [
+    [
+     575,
+     751
+    ]
+   ],
+   "group_id": null,
+   "shape_type": "point",
+   "flags": {},
+   "description": "c33057"
+  },
+  {
+   "label": "植被",
+   "points": [
+    [
+     600,
+     766
+    ]
+   ],
+   "group_id": null,
+   "shape_type": "point",
+   "flags": {},
+   "description": "c33058"
+  },
+  {
+   "label": "植被",
+   "points": [
+    [
+     687,
+     763
+    ]
+   ],
+   "group_id": null,
+   "shape_type": "point",
+   "flags": {},
+   "description": "c33059"
+  },
+  {
+   "label": "植被",
+   "points": [
+    [
+     735,
+     800
+    ]
+   ],
+   "group_id": null,
+   "shape_type": "point",
+   "flags": {},
+   "description": "c33060"
+  },
+  {
+   "label": "植被",
+   "points": [
+    [
+     789,
+     832
+    ]
+   ],
+   "group_id": null,
+   "shape_type": "point",
+   "flags": {},
+   "description": "c33061"
+  },
+  {
+   "label": "植被",
+   "points": [
+    [
+     413,
+     373
+    ]
+   ],
+   "group_id": null,
+   "shape_type": "point",
+   "flags": {},
+   "description": "c33062"
+  },
+  {
+   "label": "未标",
+   "points": [
+    [
+     393,
+     855
+    ]
+   ],
+   "group_id": null,
+   "shape_type": "point",
+   "flags": {},
+   "description": "c33063"
+  },
+  {
+   "label": "植被",
+   "points": [
+    [
+     439,
+     387
+    ]
+   ],
+   "group_id": null,
+   "shape_type": "point",
+   "flags": {},
+   "description": "c33064"
+  },
+  {
+   "label": "植被",
+   "points": [
+    [
+     458,
+     736
+    ]
+   ],
+   "group_id": null,
+   "shape_type": "point",
+   "flags": {},
+   "description": "c33065"
+  },
+  {
+   "label": "植被",
+   "points": [
+    [
+     577,
+     387
+    ]
+   ],
+   "group_id": null,
+   "shape_type": "point",
+   "flags": {},
+   "description": "c33066"
+  },
+  {
+   "label": "植被",
+   "points": [
+    [
+     558,
+     381
+    ]
+   ],
+   "group_id": null,
+   "shape_type": "point",
+   "flags": {},
+   "description": "c33067"
+  },
+  {
+   "label": "植被",
+   "points": [
+    [
+     555,
+     392
+    ]
+   ],
+   "group_id": null,
+   "shape_type": "point",
+   "flags": {},
+   "description": "c33068"
+  },
+  {
+   "label": "植被",
+   "points": [
+    [
+     551,
+     1035
+    ]
+   ],
+   "group_id": null,
+   "shape_type": "point",
+   "flags": {},
+   "description": "c33069"
+  },
+  {
+   "label": "未标",
+   "points": [
+    [
+     688,
+     801
+    ]
+   ],
+   "group_id": null,
+   "shape_type": "point",
+   "flags": {},
+   "description": "c33070"
+  },
+  {
+   "label": "植被",
+   "points": [
+    [
+     265,
+     421
+    ]
+   ],
+   "group_id": null,
+   "shape_type": "point",
+   "flags": {},
+   "description": "c33071"
+  },
+  {
+   "label": "未标",
+   "points": [
+    [
+     250,
+     457
+    ]
+   ],
+   "group_id": null,
+   "shape_type": "point",
+   "flags": {},
+   "description": "c33072"
+  },
+  {
+   "label": "植被",
+   "points": [
+    [
+     526,
+     772
+    ]
+   ],
+   "group_id": null,
+   "shape_type": "point",
+   "flags": {},
+   "description": "c33073"
+  },
+  {
+   "label": "岸壁",
+   "points": [
+    [
+     539,
+     773
+    ]
+   ],
+   "group_id": null,
+   "shape_type": "point",
+   "flags": {},
+   "description": "c33074"
+  }
+ ],
+ "imagePath": "frame_01069.png",
+ "imageData": null,
+ "imageHeight": 1200,
+ "imageWidth": 1200
+}

@@ -1,17 +1,38 @@
 # pacp——csv 项目说明
+pacp——csv\
+├── README.md              总索引（已重写开头 + 目录树 + 变更记录）
+├── .gitignore
+│
+├── raw_data\              原始数据：all / LIDAR / IMU / videoi
+├── export\                ① pcap → CSV
+├── deskew\                ② IMU 去畸变
+├── radar_filter\          ③ 背景过滤 + 极坐标聚类
+├── object_detection\      ④ 目标检测（雷达桥 / 视频桥 / 对应）
+├── labeling\              ⑤ 标注闭环
+├── self_mask\             船体自遮挡标定
+├── payload_viz\ viz\ outputs\   绘图、动画、成图
+├── docs\                  7 份文档
+├── yolo\                  你的桥检测模型项目
+└── .venv\ .idea\
 
-把抓包文件（`.pcap` / `.pcapng`）里的传感器数据转换成 CSV。项目提供两套视角：
+船载 Livox 雷达抓包 → 点云 → 桥目标检测 → 与相机视频对应。全链路四步：
 
-| 视角 | 脚本 | 一行代表 | 用途 |
+| 步 | 目录 | 做什么 | 产物 |
 |---|---|---|---|
-| **网络视角**（逐包） | `pcap_to_csv.py` | 一个 UDP/TCP 包 | 看流量、五元组、包长、时序 |
-| **点云视角**（逐点） | `pcap_to_points.py` / `pcap_to_points_w18.py` | 一个雷达/激光点 | 喂给点云算法、对齐 WaterScenes 数据集格式 |
+| ① 导出 | `export\` | pcap 解析成逐包/逐点 CSV | `raw_data\all`、`raw_data\LIDAR`、`raw_data\IMU` |
+| ② 去畸变 | `deskew\` | IMU 预积分补偿扫描期运动 | `deskew\data\*_radar_deskew.csv` |
+| ③ 过滤聚类 | `radar_filter\` | 四层背景过滤 + 极坐标栅格聚类 | `radar_filter\data\*_polar_cluster.csv` |
+| ④ 目标检测 | `object_detection\` | 雷达桥候选、视频桥检测、两者对应 | `object_detection\video\match\*` |
 
-两套脚本都只用 Python 标准库（`struct` / `csv`），不依赖 scapy、numpy，PyCharm 里右键 Run 即可。
+另有 `labeling\`（人工标注闭环）、`self_mask\`（船体自遮挡）、`payload_viz\` / `viz\` / `outputs\`（绘图与产物）、
+`yolo\`（独立的桥检测模型项目）、`docs\`（方案与总结）。
 
-- Python 虚拟环境：`.venv`（Python 3.14.5）
+- Python 虚拟环境：`.venv`（3.14.5，numpy / scipy / pandas / opencv）
+- YOLO 相关用 `E:\开题\bio\venv`（torch + ultralytics）
 - 原始抓包：`E:\lidardata\`
-- 输出目录：本项目目录（脚本里的 `OUTPUT_DIR` 常量）
+
+> **视频桥检测的详细步骤**见 [object_detection\视频桥检测_使用说明.md](<object_detection\视频桥检测_使用说明.md>)。
+> 下面 §2–§5 是"pcap → CSV"阶段的原理说明，其中 `pcap_to_*.py` 已被 `export\` 取代，仅作历史参考。
 
 ---
 
@@ -19,35 +40,48 @@
 
 ```
 E:\pycharm project\pacp——csv\
-├── udp_common.py              # 【新】公共层：pcap/pcapng 解析 + UDP 提取
-├── export_all.py              # 【新】① 导出全部 UDP 数据（流水线源头）
-├── export_radar.py            # 【新】② 雷达点云，读 ① 的 CSV
-├── export_imu.py              # 【新】③ IMU，读 ① 的 CSV，对齐 WaterScenes 格式
-├── pcap_udp_export.py         # 旧：导出全部 UDP（功能已被 ① 覆盖）
-├── pcap_to_points.py          # 旧：逐点转换，设备 A（端口 56300）
-├── pcap_to_points_w18.py      # 旧：逐点转换，设备 B（端口 57000）
-├── main.py                    # PyCharm 默认模板，无用
-├── 说明.ipynb                 # 早期笔记（列定义草稿）
-├── 流程与数据流.md             # 【新】链路专篇：流程 / 数据流 / 载荷结构图
-├── tools\                     # 【新】画图脚本：结构图、IMU 图、点云分布
-│   ├── draw_payload_map.py
-│   ├── draw_imu_map.py
-│   └── plot_payload.py
-├── deskew\                    # 【新】IMU 预积分去畸变（读 LIDAR\ + IMU\ 的 CSV）
-│   ├── imu.py                 #   主脚本：旋转预积分 + 可选平移（纯标准库，--selftest 自检）
-│   ├── plot_deskew.py         #   去畸变前后对比六联图（numpy/matplotlib）
-│   ├── cluster.py             #   点云 DBSCAN 聚类（KD-Tree，eps 随距离自适应；需 scipy）
-│   ├── 原理与实现.md          #   专篇：公式推导、实现细节、四层验证体系
-│   └── data\                  #   产物：*_radar_deskew.csv、*_cluster.csv 等（不入库）
-├── photo\                     # 文档引用的图片（A-file / B-file / imu / points-A / points-B）
-├── all\                       # ① 全量导出（*_all.csv，不入库）
-├── LIDAR\                     # 雷达点云产物（*_radar.csv，不入库）
-├── IMU\                       # IMU 产物（*_imu.csv，不入库）
-├── .venv\                     # Python 3.14.5 虚拟环境
-└── .idea\                     # PyCharm 工程配置
+├── raw_data\              # 原始数据
+│   ├── all\               #   逐包全量 *_all.csv
+│   ├── LIDAR\             #   雷达点云 *_radar.csv / *_points.csv
+│   ├── IMU\               #   IMU *_imu.csv
+│   └── videoi\            #   相机视频（2023-12-06，与 Livox 抓包不同期）
+├── export\                # ① pcap → CSV：export_all / export_radar / export_imu + udp_common
+├── deskew\                # ② IMU 预积分去畸变：imu.py、plot_deskew.py、原理与实现.md
+│   └── data\              #   *_radar_deskew.csv（逐点时间戳来自传感器 ns 钟）
+├── radar_filter\          # ③ 背景过滤 + 极坐标聚类
+│   ├── background_filter.py  #   点级背景过滤（四层）
+│   ├── polar_cluster.py      #   极坐标栅格聚类（MODE="polar"，可切回 "dbscan"）
+│   ├── radar_filter.py       #   整条链的单文件入口
+│   └── data\                 #   *_polar_cluster.csv / self_mask.npy
+├── object_detection\      # ④ 目标检测：雷达桥 / 视频桥 / 两者对应
+│   ├── radar_bridge.py       #   雷达簇 → 桥候选
+│   ├── cluster_features.py   #   每簇 31 维特征
+│   ├── prelabel.py           #   规则预标注 + 分层抽样
+│   ├── video_track\          #   视频侧 A：用 yolo 现成轨道表
+│   ├── video_detect\         #   视频侧 B：自己跑 YOLO
+│   ├── finalize_match.py     #   雷达桥 ↔ 视频桥 对应
+│   └── video\match\          #   对应表、逐帧表、叠图
+├── labeling\              # ⑤ X-AnyLabeling 标注闭环（xany / bridge）
+├── self_mask\             # 船体自身结构标定（build_self_mask.py）
+├── payload_viz\           # 载荷结构图 / IMU 图 / 点云分布绘图
+├── viz\                   # 点云动画 / 单帧渲染
+├── outputs\               # 成图与动画
+├── docs\                  # 方案 / 流程 / 工作总结
+├── yolo\                  # 独立的桥检测模型项目（训练 / 推理 / 跟踪）
+├── .venv\                 # Python 3.14.5 + numpy / scipy / pandas / matplotlib / opencv
+├── .idea\                 # PyCharm 工程配置
+├── README.md              # 本文件（总索引）
+├── main.py
+└── 说明.ipynb
 ```
 
-> `pcap_to_csv.py` 已被 `database/export_all.py` 取代（3.1 / 4.1 节保留其原理说明，供查历史）。
+> **2026-11-30 目录整理**：`Raw data`→`raw_data`、`datachange`→`export`、`guolv`→`radar_filter`、
+> `Point cloud distortion removal`→`deskew`、`Point cloud visualization`→`viz`、
+> `Data payload`→`payload_viz`、`run photo`→`outputs`、`Vessel mask`→`self_mask`；
+> `cluster\` 的脚本并入 `object_detection\`，根目录 5 个 md 移入 `docs\`。
+> 下文若出现旧名字，均按此表对应。
+
+> `pcap_to_csv.py` 已被 `export/export_all.py` 取代（3.1 / 4.1 节保留其原理说明，供查历史）。
 
 ---
 
@@ -277,12 +311,12 @@ pcapng：块结构；**字节序要先用 Section Header 的 Byte-Order Magic `0
 
 | 输出文件 | 大小 | 数据行数 | 源抓包 | 生成脚本 |
 |---|---|---|---|---|
-| `LIDAR/99999_points.csv` | 1.16 GB | 15,152,298 | `99999.pcapng` (862.9 MB) | `pcap_to_points.py` |
-| `LIDAR/6666_points.csv` | 0.58 GB | 7,539,564 | `6666.pcapng` (465.2 MB) | `pcap_to_points.py` |
-| `LIDAR/7777_points.csv` | 0.13 GB | 1,676,706 | `7777.pcapng` (290.1 MB) | `pcap_to_points.py` |
-| `LIDAR/8888888_points.csv` | 0.34 GB | 4,406,202 | `8888888.pcapng` (703.2 MB) | `pcap_to_points.py` |
-| `LIDAR/yyy_points.csv` | 2.30 GB | 30,182,435 | `yyy.pcapng` (1.95 GB) | `pcap_to_points.py` |
-| `LIDAR/20131206-1-w18_points.csv` | 1.71 GB | 21,676,374 | `20131206-1-w18.pcap` (2.07 GB) | `pcap_to_points_w18.py` |
+| `raw_data/LIDAR/99999_points.csv` | 1.16 GB | 15,152,298 | `99999.pcapng` (862.9 MB) | `pcap_to_points.py` |
+| `raw_data/LIDAR/6666_points.csv` | 0.58 GB | 7,539,564 | `6666.pcapng` (465.2 MB) | `pcap_to_points.py` |
+| `raw_data/LIDAR/7777_points.csv` | 0.13 GB | 1,676,706 | `7777.pcapng` (290.1 MB) | `pcap_to_points.py` |
+| `raw_data/LIDAR/8888888_points.csv` | 0.34 GB | 4,406,202 | `8888888.pcapng` (703.2 MB) | `pcap_to_points.py` |
+| `raw_data/LIDAR/yyy_points.csv` | 2.30 GB | 30,182,435 | `yyy.pcapng` (1.95 GB) | `pcap_to_points.py` |
+| `raw_data/LIDAR/20131206-1-w18_points.csv` | 1.71 GB | 21,676,374 | `20131206-1-w18.pcap` (2.07 GB) | `pcap_to_points_w18.py` |
 | **合计** | **≈ 6.2 GB** | **80,633,579（约 8063 万点）** | | |
 
 > `99999.csv`（原逐包表，92 MB）与 `20131206-1-w18.csv`（逐包表，208.7 MB）在 `E:\dsh-output\`，本目录只放逐点数据。
@@ -297,7 +331,7 @@ Excel 单表上限 1,048,576 行，本项目每个 CSV 都远超。用 `--split 
 ```python
 import pandas as pd
 
-df = pd.read_csv(r"LIDAR/99999_points.csv")
+df = pd.read_csv(r"raw_data/LIDAR/99999_points.csv")
 ```
 
 **Q2：跑完只有表头，没有数据**
@@ -343,7 +377,7 @@ git ls-tree -r -l HEAD             # 已跟踪文件及大小，确认没有 GB 
 ### 8.3 第一次推送失败的原因（踩坑记录）
 
 - **现象**：`RPC failed; HTTP 408`、`send-pack: unexpected disconnect`、`the remote end hung up unexpectedly`
-- **原因**：`Initial commit` 把 5 个逐点 CSV 一起提交了，合计 **10.5 GB**（最大的 `LIDAR/20131206-1-w18_points.csv` 5.8 GB）。GitHub 单文件上限 100 MB、仓库建议 2 GB 以内，必然上传超时。
+- **原因**：`Initial commit` 把 5 个逐点 CSV 一起提交了，合计 **10.5 GB**（最大的 `raw_data/LIDAR/20131206-1-w18_points.csv` 5.8 GB）。GitHub 单文件上限 100 MB、仓库建议 2 GB 以内，必然上传超时。
 - **处理**：
 
 ```powershell
@@ -393,7 +427,7 @@ pcap / pcapng
      └── ③ export_imu.py    ──►  <名>_imu.csv      (WaterScenes imu 13 列，逐样本)
 ```
 
-### 9.1 ① `database/export_all.py` —— 全量数据
+### 9.1 ① `export/export_all.py` —— 全量数据
 
 | 项 | 说明 |
 |---|---|
@@ -402,22 +436,22 @@ pcap / pcapng
 | 列 | `No, Time, EpochTime, SrcIP, SrcPort, DstIP, DstPort, UDPLen, PayloadHex` |
 | 关键参数 | `--hex 0`（默认完整载荷，下游需要）/ `--hex 32` 缩小文件、`--start` `--duration` `--max-packets` |
 
-### 9.2 ② `database/export_radar.py` —— 雷达点云
+### 9.2 ② `export/export_radar.py` —— 雷达点云
 
 | 项 | 说明 |
 |---|---|
 | 输入 | ① 的 `*_all.csv`（`-i` 指定，缺省自动取最新） |
-| 输出 | `E:\pycharm project\pacp——csv\LIDAR\<名>_radar.csv`（专用目录，脚本内 `LIDAR_DIR` 常量控制） |
+| 输出 | `E:\pycharm project\pacp——csv\raw_data\LIDAR\<名>_radar.csv`（专用目录，脚本内 `LIDAR_DIR` 常量控制） |
 | 识别方式 | 不写死端口：载荷 1380 B + 前缀 `00 64 05` + 点数域 96 |
 | 点尾解析 | 端口 57000 → float16 强度；其它 → u8 反射率 + tag（自动判断） |
 | 关键参数 | `--keep-zero`（保留空点）、`--split N`、`--max-points N` |
 
-### 9.3 ③ `database/export_imu.py` —— IMU
+### 9.3 ③ `export/export_imu.py` —— IMU
 
 | 项 | 说明 |
 |---|---|
 | 输入 | ① 的 `*_all.csv` |
-| 输出 | `E:\pycharm project\pacp——csv\IMU\<名>_imu.csv`（专用目录，脚本内 `IMU_DIR` 常量控制） |
+| 输出 | `E:\pycharm project\pacp——csv\raw_data\IMU\<名>_imu.csv`（专用目录，脚本内 `IMU_DIR` 常量控制） |
 | 识别方式 | 载荷 60 B 且 `[1:3]` 长度域 = 60 |
 | 关键参数 | `--gyro-deg`（角速度换 deg/s）、`--flat-attitude`（不反解姿态）、`--max-rows` |
 
@@ -471,7 +505,7 @@ python export_imu.py
 
 | 项 | 说明 |
 |---|---|
-| 输入 | `LIDAR\<名>_radar.csv` + `IMU\<名>_imu.csv`，同名自动配对（两流来自同一抓包，时间同源同钟） |
+| 输入 | `raw_data\LIDAR\<名>_radar.csv` + `raw_data\IMU\<名>_imu.csv`，同名自动配对（两流来自同一抓包，时间同源同钟） |
 | 输出 1 | `deskew\data\<名>_radar_deskew.csv`：15 列与输入完全一致；`x,y,z` 为补偿后坐标，`range/az/el` 按新坐标重算，`timestamp` = 窗口参考时刻（整窗同一时刻） |
 | 输出 2 | `deskew\data\<名>_radar_deskew_windows.csv`：逐窗统计（旋转角、点位移均值/最大值），分析与画图用 |
 
@@ -485,10 +519,10 @@ python "deskew\imu.py"                                          :: 常量留空�
 
 :: 方式二【命令行，优先级高于常量】
 python "deskew\imu.py" --selftest                             :: 合成数据回归测试
-python "deskew\imu.py" -i "LIDAR\99999_radar.csv"             :: 自动配对同名 IMU
-python "deskew\imu.py" -i "LIDAR\6666_radar.csv"              :: 全量去畸变（不截段）
-python "deskew\imu.py" -i "LIDAR\6666_radar.csv" --trans --ref mid
-python "deskew\plot_deskew.py" -i "LIDAR\6666_radar.csv"      :: 前后对比六联图 → photo\
+python "deskew\imu.py" -i "raw_data\LIDAR\99999_radar.csv"             :: 自动配对同名 IMU
+python "deskew\imu.py" -i "raw_data\LIDAR\6666_radar.csv"              :: 全量去畸变（不截段）
+python "deskew\imu.py" -i "raw_data\LIDAR\6666_radar.csv" --trans --ref mid
+python "deskew\plot_deskew.py" -i "raw_data\LIDAR\6666_radar.csv"      :: 前后对比六联图 → outputs\
 ```
 
 | 参数 | 说明 |
@@ -511,7 +545,7 @@ python "deskew\plot_deskew.py" -i "LIDAR\6666_radar.csv"      :: 前后对比六
 | 物理自洽 | 点位移实测 9.32 cm vs 理论 (θ/2)×range = 9.64 cm（平均距离 17.8 m），差 3% |
 | `--trans` 在本数据段的贡献 | 与纯旋转逐点差均值 0.18 mm——旋转是主项，平移项要在更长窗/更晃时才有意义 |
 
-对比图：`photo\6666_radar_deskew_cmp.png`——① 处理段俯视（灰=原始，红=去畸变）
+对比图：`outputs\6666_radar_deskew_cmp.png`——① 处理段俯视（灰=原始，红=去畸变）
 ② 旋转最猛的窗·去畸变前（点按窗内时延 Δt 着色，「时间彩虹」= 拖影）
 ③ 同窗·去畸变后（同一视野色标）④ 每窗旋转角/位移 ⑤ 旋转-位移相关（r=0.75）
 ⑥ 位移分布。
@@ -526,7 +560,7 @@ python "deskew\plot_deskew.py" -i "LIDAR\6666_radar.csv"      :: 前后对比六
 
 ---
 
-## 11. 点云聚类（`deskew\cluster.py`）
+## 11. 点云聚类（`radar_filter\polar_cluster.py`）
 
 把去畸变后的点云按 0.1 s 时间窗切成"帧"，每帧用 DBSCAN 聚成物体，输出带
 `instance` 簇号的新 CSV。规格：**KD-Tree 加速、eps 随距离自适应（近处 0.2 m →
@@ -536,23 +570,23 @@ python "deskew\plot_deskew.py" -i "LIDAR\6666_radar.csv"      :: 前后对比六
 
 | 项 | 内容 |
 |---|---|
-| 输入 | `deskew\data\<名>_radar_deskew.csv`（或任意 15 列雷达 CSV，含原始 `LIDAR\*_radar.csv`） |
+| 输入 | `deskew\data\<名>_radar_deskew.csv`（或任意 15 列雷达 CSV，含原始 `raw_data\LIDAR\*_radar.csv`） |
 | 输出 | `deskew\data\<名>_cluster.csv`：15 列不变，`instance` = 簇号（1..K 全局连续，0 = 噪声/浪花），其余列原样透传 |
 | 统计 | `deskew\data\<名>_cluster_windows.csv`：逐窗点数、簇数、剔除小块数、噪声点数、最大簇 |
 
 ### 11.2 用法
 
-方式一：改 `deskew\cluster.py` 顶部的 `DEFAULT_INPUT` / `DEFAULT_OUTPUT` 后直接运行
+方式一：改 `radar_filter\polar_cluster.py` 顶部的 `DEFAULT_INPUT` / `DEFAULT_OUTPUT` 后直接运行
 （`DEFAULT_OUTPUT` 可填 CSV 或目录；留空 = 与输入同目录）。
 
 方式二：命令行
 
 ```bat
-python "deskew\cluster.py" -i "deskew\data\6666_radar_deskew.csv"   :: 默认参数 = 规格值
-python "deskew\cluster.py" --min-pts 5 --min-size 15                :: 放宽/收紧
-python "deskew\cluster.py" --dims xy                               :: 2D 聚类（z 量化粗时更稳）
-python "deskew\cluster.py" --drop-noise                            :: 噪声点不写入（物理剔除）
-python "deskew\cluster.py" --selftest                              :: 合成数据回归测试
+python "radar_filter\polar_cluster.py" -i "deskew\data\6666_radar_deskew.csv"   :: 默认参数 = 规格值
+python "radar_filter\polar_cluster.py" --min-pts 5 --min-size 15                :: 放宽/收紧
+python "radar_filter\polar_cluster.py" --dims xy                               :: 2D 聚类（z 量化粗时更稳）
+python "radar_filter\polar_cluster.py" --drop-noise                            :: 噪声点不写入（物理剔除）
+python "radar_filter\polar_cluster.py" --selftest                              :: 合成数据回归测试
 ```
 
 | 参数 | 默认 | 含义 |
@@ -605,7 +639,110 @@ python "deskew\cluster.py" --selftest                              :: 合成数�
 
 ---
 
-## 12. 变更记录
+## 12. 传感器钟 / 极坐标聚类 / 标注闭环（2026-11-24）
+
+### 12.1 点时间戳改用传感器 ns 钟（`export\export_radar.py`）
+
+原来的逐点时间是「抓包时间 + i×5 µs」，而 pcap 时间戳实测抖动 **1–13 ms**，会把去畸变和
+聚类的时间窗切歪。现在改用包头 `[28:36]` 的 64 位设备时间戳（ns）：
+
+- 两遍扫描：第一遍收集 `(EpochTime, ns)` 对，`np.polyfit` 拟合斜率/截距；第二遍按
+  `epoch_of(ns_i + idx*step)` 写每个点
+- `step = (本包 ns − 上包 ns) // 96`，包间不整除时按实际差分摊，不再假设 5 µs
+- 合法性校验：斜率必须落在 `0.5e-9 < slope < 1.5e-9`（即 0.5–1.5 ns/ns），否则回退
+- `--pcap-time` 可退回旧行为
+
+实测（6666，195,140 包）：ns 单调递增、0 例倒退；高 32 位每 4.29 s 加 1（回绕正常）；
+时钟偏移中位 **1794288341.781 s**。
+
+### 12.2 去畸变前后对比（6666 全量，150.2 s，7,539,564 点，逐行对齐比较）
+
+| 指标 | 数值 |
+|---|---|
+| 每窗旋转 | 中位 0.129°，均值 0.199°，p90 0.469°，p99 0.745°，最大 0.754° |
+| 每点位移 | 均值 3.84 cm，p95 13.25 cm，最大 91.5 cm |
+| 高旋转窗（>0.5°，121 个） | 位移均值 **10.00 cm**，p95 25.45 cm |
+| 锐度检验（10–40 m，BEV 0.25 m 格） | 占据格 3,749 → 3,726（−0.60%），最近邻 0.2343 → 0.2316 m（−1.15%） |
+| 改善覆盖率 | 最近邻在 85.1% 的窗里变好，占据格在 78.5% 的窗里变少 |
+
+定位残差预算 ≈ **5 cm @30 m**（偏置 0.023°，合 1.2 cm；平移 4 cm 按 0.4 m/s 估；时间戳影响可忽略）。
+
+### 12.3 极坐标栅格聚类（取代 DBSCAN）
+
+**为什么换**：点间距 ∝ 距离（0.01 m @1 m → 1.01 m @55 m，差 100 倍），笛卡尔系里没有
+任何固定/线性 eps 能同时兼顾近场不粘连与远场不断链。Mid-360L 是旋转扫描、角步长恒定，
+换到（方位 × 距离）栅格后点间距变成常数——本质是把 DBSCAN 放进正确的度量空间。
+
+参数全部在 `radar_filter\polar_cluster.py` 顶部：`MODE`、`POLAR_DA/DR/K/RMIN/RMAX/ZMIN/RFAR/KFAR/
+SPLIT_AZ/SPLIT_MIN`、`SELF_MASK`。
+
+| 对比 | DBSCAN 原参数 | 极坐标 k=1 |
+|---|---|---|
+| 簇数 / 每帧 | 1,509 / 1.0 | 40,853 / **27.2** |
+| 成簇点占比 | 1.9% | 70.6% |
+| 点数 p50 / max | 92 / 157 | 44 / 2,389 |
+| 10–20 m 簇数 | 3 | 22,042 |
+| 40–60 m 簇数 | 0 | 1,411 |
+| 耗时 | 66 s | 49.7 s |
+
+四条实测调出来的硬约束：
+
+1. **必须先切水面**（`POLAR_ZMIN=0.15`）：BEV 里水面是横贯全场的薄层，不切 → 成簇点 97%、最大簇 6,630
+2. **近场不能膨胀**（`POLAR_K=1`）：k=3 会把整条岸线串成 4,000+ 点巨簇
+3. **远场必须膨胀**（`POLAR_KFAR=3`）：40 m 外点间距 1 m > 栅格 0.5 m，8 邻域连不上；加了之后 40–60 m 簇数 137 → 1,411
+4. **巨簇按方位切分**（`POLAR_SPLIT_AZ=30°`）：岸线本身连续，整条聚成一块无法跟踪；最大簇 3,370 → 2,389
+
+### 12.4 簇特征与预标注
+
+`object_detection\cluster_features.py` → 每簇一行 31 列（位置/形状/PCA/反射率）。实测分布：
+`n_points` p50 44、`dz` p50 **6.36 m**、`linearity` p50 0.83、`|nz|<0.3` 占 **90.3%**
+——场景被「垂直于水面的线状结构」主导（树/岸壁），这也是极坐标格按列连通、`dz` 直接等于目标高度的原因。
+
+`object_detection\prelabel.py` 用 19 个几何阈值做初判，输出 `<前缀>_auto.csv` 与分层抽样的
+`<前缀>_review.csv`。**规则覆盖率 81.2%，但高置信只占 0.9%**——「高大线状」这条兜底规则吃掉
+了 19,556 簇（占 66.5% 的“植被”），所以预标注只能当弱先验，必须人工复核。
+
+### 12.5 X-AnyLabeling 标注闭环
+
+```
+xany_export.py  →  BEV PNG(1200×1200, 0.1 m/px, ±60 m) + npz(簇号↔像素) + 预置 point 标注 JSON
+        ↓  在 X-AnyLabeling 里改错标签 / 删误标 / 补漏
+xany_import.py  →  cluster_id,label（point 就近匹配 + polygon 点在多边形内，多数票）
+        ↓
+cluster_features.py --merge  →  点云 CSV 的 label 列
+```
+
+预置标注放在**每个簇的最密像素**（不是质心），这样环形巨簇也不会把点标到空白处。
+
+六类：`水面 / 岸壁 / 桥 / 泊位构筑物 / 植被 / 动态漂浮物`（五个脚本里名字必须一致，`classes.txt` 同步改）。
+
+**水面不占人工**：水面在聚类前就被 `POLAR_ZMIN` 切掉了，不可能成为簇；回写时
+`cluster_features.py --merge` 把「没标注且 `z ≤ WATER_Z(0.15)`」的点自动判为水面。
+BEV 图里水面会以暗蓝垫底色出现，只为给场景一个底，不需要点它。
+
+默认导出 **100 帧 / 3,316 个待标簇**（时间分桶，每段取簇最多的那帧）；
+想压到 ~2,000 簇用 `--frames 60`。
+
+### 12.6 船体自身结构标定（`self_mask\build_self_mask.py`）
+
+原理：船体相对传感器静止 → 每帧落在相同（方位, 距离）格；场景随船移动 → 散落。
+按格统计「被占用帧数占比」，超过 `RATIO` 即判为船体，输出 `(120,720)` 的 bool 掩膜，
+`cluster.py` 里 `SELF_MASK` 指向它即可（命中的点既不聚类也不参与连通）。
+
+**实测结论与预期不同**：1.2–15 m 范围内最高命中率只有 **0.34**，一个格都没标出来——
+近场根本没有静止附着结构；船体自身全在 1.2 m 以内（0.9 m 的安装支架），已被
+`POLAR_RMIN=1.2` 切掉。把范围收到 0.3–1.5 m 能标出 60 个格（命中率最高 0.74、覆盖该环带
+55.2% 的点），证明方法本身正确。**所以掩膜当前是空操作，机制就位、等换安装方式再标一次。**
+
+### 12.7 环境与路径
+
+- `.venv` 补齐 `opencv-python-headless 5.1.0`，至此 **numpy / scipy / pandas / matplotlib / cv2 全在一个解释器**，不再需要「系统 python 跑 pandas、venv 跑 scipy」两套
+- 所有新脚本的默认路径用 `_path()` 相对**项目根**解析，不再依赖 PyCharm 的运行目录
+- 输入/输出常量与可调参数一律放在文件顶部
+
+---
+
+## 13. 变更记录
 
 | 日期 | 变更 |
 |---|---|
@@ -618,5 +755,14 @@ python "deskew\cluster.py" --selftest                              :: 合成数�
 | 2026-11-16 | 重构为三脚本流水线：`export_all` → `export_radar` / `export_imu`（第 9 节） |
 | 2026-11-23 | 新增 `deskew\imu.py`：IMU 预积分点云去畸变（旋转 + 可选平移，含 `--selftest` 合成数据自检）；`plot_deskew.py` 生成前后对比六联图（第 10 节）；产物统一输出到 `deskew\data\` |
 | 2026-11-23 | `deskew\imu.py` 新增「输入输出入口」常量（`DEFAULT_INPUT`/`DEFAULT_IMU`/`DEFAULT_OUTPUT`，命令行优先级更高）；目录更名 `去畸变\`→`deskew\`、其 `输出\`→`data\` |
-| 2026-11-23 | 新增 `deskew\cluster.py`：点云 DBSCAN 聚类（KD-Tree、eps 随距离 0.2→0.5 m 自适应、minPts 8、小块浪花剔除，`--selftest` 自检；第 11 节）；`DEFAULT_OUTPUT` 支持目录写法 |
+| 2026-11-23 | 新增 `radar_filter\polar_cluster.py`：点云 DBSCAN 聚类（KD-Tree、eps 随距离 0.2→0.5 m 自适应、minPts 8、小块浪花剔除，`--selftest` 自检；第 11 节）；`DEFAULT_OUTPUT` 支持目录写法 |
 | 2026-11-23 | 修复 `deskew\imu.py` 的 `DEFAULT_OUTPUT` 填目录会崩溃（现在文件/目录两种写法都支持）；IMU 体检：5 份数据 200 Hz 无断流、陀螺 x/y 零偏 ≈ −0.0037/−0.0042 rad/s |
+| 2026-11-24 | `export_radar.py` 改用包头 64 位 ns 设备钟计算逐点时间戳（pcap 抖动 1–13 ms，`--pcap-time` 可退回） |
+| 2026-11-24 | 去畸变前后量化对比：每窗旋转中位 0.129°、点位移均值 3.84 cm、最近邻改善 85.1% 的窗 |
+| 2026-11-24 | `radar_filter\polar_cluster.py` 迁移到 `radar_filter\`，新增极坐标栅格聚类（`MODE="polar"`），27.2 簇/帧、8–60 m 全覆盖 |
+| 2026-11-24 | 新增 `cluster_features.py`（每簇 31 维特征）与 `prelabel.py`（规则预标注 + 分层抽样） |
+| 2026-11-24 | 新增 `labeling\xany_export.py` / `xany_import.py`：BEV 导出 + X-AnyLabeling 标注回写闭环 |
+| 2026-11-24 | 新增 `self_mask\build_self_mask.py`：船体自身结构标定（实测近场无静止结构，掩膜为空操作） |
+| 2026-11-24 | `.venv` 补装 opencv-python-headless；新脚本默认路径改为按项目根解析（`_path()`）；目录整理：`tools\` → `payload_viz\` + `mask\`，清理重复件约 1.2 GB |
+| 2026-11-30 | **全项目目录整理**：`Raw data`→`raw_data`、`datachange`→`export`、`guolv`→`radar_filter`、`Point cloud distortion removal`→`deskew`、`Point cloud visualization`→`viz`、`Data payload`→`payload_viz`、`run photo`→`outputs`、`Vessel mask`→`self_mask`；`cluster\` 并入 `object_detection\`；根目录 5 个 md 移入 `docs\`；清理 `__pycache__`；同步更新 34 个脚本/文档里的路径引用 |
+| 2026-11-30 | 视频侧拆成 `object_detection\video_track\`（用现成轨道表）与 `video_detect\`（自己跑推理）两条路，产物各自落在 `out\`；`finalize_match.py` 出雷达桥 ↔ 视频桥对应（桥 az −43.6°/35.8 m，高架 az −27.8°/52.5 m） |

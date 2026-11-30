@@ -7,6 +7,47 @@
 *.zip
 !requirements.csv
 
+# ---- 大数据目录 / 中间产物（随时可重跑生成） ----
+# 原始抓包、点云 CSV、视频（约 17 GB）
+raw_data/
+# 出图 / 动图产物
+outputs/
+# 去畸变结果
+deskew/data/
+# 过滤 / 聚类 / 候选表 / 自遮挡掩膜
+radar_filter/data/
+# 点云与标注中间表
+object_detection/data/
+# 抽帧图（视频抽出来给标注用，可重新抽）
+object_detection/video/frames/
+# 推理产物（逐帧框表 + 叠图）
+object_detection/video_detect/out/
+object_detection/video/match/
+
+# ---- YOLO 数据集与产物 ----
+yolo/yolo/dataset_all/
+yolo/yolo/frames/
+yolo/yolo/labels_raw/
+yolo/yolo/newvideo/
+yolo/yolo/running/
+yolo/yolo/video/
+yolo/yolo/runs/
+yolo/yolo/_check/
+
+# ---- 标注图像（JSON 标注入库，图像不入库） ----
+labeling/xany/*.png
+labeling/bridge/*.png
+
+# ---- 模型权重 / 视频 ----
+*.pt
+*.onnx
+*.engine
+*.mp4
+*.avi
+*.mov
+*.mkv
+*.npy
+
 # ---- Python ----
 .venv/
 __pycache__/

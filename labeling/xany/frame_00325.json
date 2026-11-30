@@ -1,0 +1,709 @@
+{
+  "version": "4.0.6",
+  "flags": {},
+  "checked": false,
+  "shapes": [
+    {
+      "label": "岸壁",
+      "score": null,
+      "points": [
+        [
+          551.0,
+          694.0
+        ]
+      ],
+      "group_id": null,
+      "description": "c10544",
+      "difficult": false,
+      "shape_type": "point",
+      "flags": {},
+      "attributes": {},
+      "kie_linking": []
+    },
+    {
+      "label": "岸壁",
+      "score": null,
+      "points": [
+        [
+          593.0,
+          698.0
+        ]
+      ],
+      "group_id": null,
+      "description": "c10545",
+      "difficult": false,
+      "shape_type": "point",
+      "flags": {},
+      "attributes": {},
+      "kie_linking": []
+    },
+    {
+      "label": "植被",
+      "score": null,
+      "points": [
+        [
+          610.0,
+          715.0
+        ]
+      ],
+      "group_id": null,
+      "description": "c10546",
+      "difficult": false,
+      "shape_type": "point",
+      "flags": {},
+      "attributes": {},
+      "kie_linking": []
+    },
+    {
+      "label": "未标",
+      "score": null,
+      "points": [
+        [
+          684.0,
+          463.0
+        ]
+      ],
+      "group_id": null,
+      "description": "c10547",
+      "difficult": false,
+      "shape_type": "point",
+      "flags": {},
+      "attributes": {},
+      "kie_linking": []
+    },
+    {
+      "label": "植被",
+      "score": null,
+      "points": [
+        [
+          670.0,
+          457.0
+        ]
+      ],
+      "group_id": null,
+      "description": "c10548",
+      "difficult": false,
+      "shape_type": "point",
+      "flags": {},
+      "attributes": {},
+      "kie_linking": []
+    },
+    {
+      "label": "未标",
+      "score": null,
+      "points": [
+        [
+          651.0,
+          466.0
+        ]
+      ],
+      "group_id": null,
+      "description": "c10549",
+      "difficult": false,
+      "shape_type": "point",
+      "flags": {},
+      "attributes": {},
+      "kie_linking": []
+    },
+    {
+      "label": "植被",
+      "score": null,
+      "points": [
+        [
+          640.0,
+          457.0
+        ]
+      ],
+      "group_id": null,
+      "description": "c10550",
+      "difficult": false,
+      "shape_type": "point",
+      "flags": {},
+      "attributes": {},
+      "kie_linking": []
+    },
+    {
+      "label": "植被",
+      "score": null,
+      "points": [
+        [
+          582.0,
+          507.0
+        ]
+      ],
+      "group_id": null,
+      "description": "c10551",
+      "difficult": false,
+      "shape_type": "point",
+      "flags": {},
+      "attributes": {},
+      "kie_linking": []
+    },
+    {
+      "label": "植被",
+      "score": null,
+      "points": [
+        [
+          470.0,
+          708.0
+        ]
+      ],
+      "group_id": null,
+      "description": "c10552",
+      "difficult": false,
+      "shape_type": "point",
+      "flags": {},
+      "attributes": {},
+      "kie_linking": []
+    },
+    {
+      "label": "未标",
+      "score": null,
+      "points": [
+        [
+          527.0,
+          688.0
+        ]
+      ],
+      "group_id": null,
+      "description": "c10553",
+      "difficult": false,
+      "shape_type": "point",
+      "flags": {},
+      "attributes": {},
+      "kie_linking": []
+    },
+    {
+      "label": "植被",
+      "score": null,
+      "points": [
+        [
+          553.0,
+          768.0
+        ]
+      ],
+      "group_id": null,
+      "description": "c10554",
+      "difficult": false,
+      "shape_type": "point",
+      "flags": {},
+      "attributes": {},
+      "kie_linking": []
+    },
+    {
+      "label": "植被",
+      "score": null,
+      "points": [
+        [
+          601.0,
+          756.0
+        ]
+      ],
+      "group_id": null,
+      "description": "c10555",
+      "difficult": false,
+      "shape_type": "point",
+      "flags": {},
+      "attributes": {},
+      "kie_linking": []
+    },
+    {
+      "label": "未标",
+      "score": null,
+      "points": [
+        [
+          628.0,
+          716.0
+        ]
+      ],
+      "group_id": null,
+      "description": "c10556",
+      "difficult": false,
+      "shape_type": "point",
+      "flags": {},
+      "attributes": {},
+      "kie_linking": []
+    },
+    {
+      "label": "植被",
+      "score": null,
+      "points": [
+        [
+          662.0,
+          758.0
+        ]
+      ],
+      "group_id": null,
+      "description": "c10557",
+      "difficult": false,
+      "shape_type": "point",
+      "flags": {},
+      "attributes": {},
+      "kie_linking": []
+    },
+    {
+      "label": "植被",
+      "score": null,
+      "points": [
+        [
+          670.0,
+          756.0
+        ]
+      ],
+      "group_id": null,
+      "description": "c10558",
+      "difficult": false,
+      "shape_type": "point",
+      "flags": {},
+      "attributes": {},
+      "kie_linking": []
+    },
+    {
+      "label": "植被",
+      "score": null,
+      "points": [
+        [
+          657.0,
+          440.0
+        ]
+      ],
+      "group_id": null,
+      "description": "c10559",
+      "difficult": false,
+      "shape_type": "point",
+      "flags": {},
+      "attributes": {},
+      "kie_linking": []
+    },
+    {
+      "label": "植被",
+      "score": null,
+      "points": [
+        [
+          655.0,
+          413.0
+        ]
+      ],
+      "group_id": null,
+      "description": "c10560",
+      "difficult": false,
+      "shape_type": "point",
+      "flags": {},
+      "attributes": {},
+      "kie_linking": []
+    },
+    {
+      "label": "植被",
+      "score": null,
+      "points": [
+        [
+          608.0,
+          475.0
+        ]
+      ],
+      "group_id": null,
+      "description": "c10561",
+      "difficult": false,
+      "shape_type": "point",
+      "flags": {},
+      "attributes": {},
+      "kie_linking": []
+    },
+    {
+      "label": "植被",
+      "score": null,
+      "points": [
+        [
+          603.0,
+          503.0
+        ]
+      ],
+      "group_id": null,
+      "description": "c10562",
+      "difficult": false,
+      "shape_type": "point",
+      "flags": {},
+      "attributes": {},
+      "kie_linking": []
+    },
+    {
+      "label": "植被",
+      "score": null,
+      "points": [
+        [
+          518.0,
+          489.0
+        ]
+      ],
+      "group_id": null,
+      "description": "c10563",
+      "difficult": false,
+      "shape_type": "point",
+      "flags": {},
+      "attributes": {},
+      "kie_linking": []
+    },
+    {
+      "label": "植被",
+      "score": null,
+      "points": [
+        [
+          469.0,
+          688.0
+        ]
+      ],
+      "group_id": null,
+      "description": "c10564",
+      "difficult": false,
+      "shape_type": "point",
+      "flags": {},
+      "attributes": {},
+      "kie_linking": []
+    },
+    {
+      "label": "植被",
+      "score": null,
+      "points": [
+        [
+          524.0,
+          712.0
+        ]
+      ],
+      "group_id": null,
+      "description": "c10565",
+      "difficult": false,
+      "shape_type": "point",
+      "flags": {},
+      "attributes": {},
+      "kie_linking": []
+    },
+    {
+      "label": "未标",
+      "score": null,
+      "points": [
+        [
+          524.0,
+          746.0
+        ]
+      ],
+      "group_id": null,
+      "description": "c10566",
+      "difficult": false,
+      "shape_type": "point",
+      "flags": {},
+      "attributes": {},
+      "kie_linking": []
+    },
+    {
+      "label": "植被",
+      "score": null,
+      "points": [
+        [
+          565.0,
+          771.0
+        ]
+      ],
+      "group_id": null,
+      "description": "c10567",
+      "difficult": false,
+      "shape_type": "point",
+      "flags": {},
+      "attributes": {},
+      "kie_linking": []
+    },
+    {
+      "label": "植被",
+      "score": null,
+      "points": [
+        [
+          576.0,
+          775.0
+        ]
+      ],
+      "group_id": null,
+      "description": "c10568",
+      "difficult": false,
+      "shape_type": "point",
+      "flags": {},
+      "attributes": {},
+      "kie_linking": []
+    },
+    {
+      "label": "植被",
+      "score": null,
+      "points": [
+        [
+          631.0,
+          771.0
+        ]
+      ],
+      "group_id": null,
+      "description": "c10569",
+      "difficult": false,
+      "shape_type": "point",
+      "flags": {},
+      "attributes": {},
+      "kie_linking": []
+    },
+    {
+      "label": "植被",
+      "score": null,
+      "points": [
+        [
+          640.0,
+          780.0
+        ]
+      ],
+      "group_id": null,
+      "description": "c10570",
+      "difficult": false,
+      "shape_type": "point",
+      "flags": {},
+      "attributes": {},
+      "kie_linking": []
+    },
+    {
+      "label": "植被",
+      "score": null,
+      "points": [
+        [
+          659.0,
+          771.0
+        ]
+      ],
+      "group_id": null,
+      "description": "c10571",
+      "difficult": false,
+      "shape_type": "point",
+      "flags": {},
+      "attributes": {},
+      "kie_linking": []
+    },
+    {
+      "label": "植被",
+      "score": null,
+      "points": [
+        [
+          692.0,
+          805.0
+        ]
+      ],
+      "group_id": null,
+      "description": "c10572",
+      "difficult": false,
+      "shape_type": "point",
+      "flags": {},
+      "attributes": {},
+      "kie_linking": []
+    },
+    {
+      "label": "植被",
+      "score": null,
+      "points": [
+        [
+          715.0,
+          775.0
+        ]
+      ],
+      "group_id": null,
+      "description": "c10573",
+      "difficult": false,
+      "shape_type": "point",
+      "flags": {},
+      "attributes": {},
+      "kie_linking": []
+    },
+    {
+      "label": "植被",
+      "score": null,
+      "points": [
+        [
+          750.0,
+          786.0
+        ]
+      ],
+      "group_id": null,
+      "description": "c10574",
+      "difficult": false,
+      "shape_type": "point",
+      "flags": {},
+      "attributes": {},
+      "kie_linking": []
+    },
+    {
+      "label": "植被",
+      "score": null,
+      "points": [
+        [
+          674.0,
+          372.0
+        ]
+      ],
+      "group_id": null,
+      "description": "c10575",
+      "difficult": false,
+      "shape_type": "point",
+      "flags": {},
+      "attributes": {},
+      "kie_linking": []
+    },
+    {
+      "label": "植被",
+      "score": null,
+      "points": [
+        [
+          536.0,
+          492.0
+        ]
+      ],
+      "group_id": null,
+      "description": "c10576",
+      "difficult": false,
+      "shape_type": "point",
+      "flags": {},
+      "attributes": {},
+      "kie_linking": []
+    },
+    {
+      "label": "未标",
+      "score": null,
+      "points": [
+        [
+          362.0,
+          446.0
+        ]
+      ],
+      "group_id": null,
+      "description": "c10577",
+      "difficult": false,
+      "shape_type": "point",
+      "flags": {},
+      "attributes": {},
+      "kie_linking": []
+    },
+    {
+      "label": "岸壁",
+      "score": null,
+      "points": [
+        [
+          626.0,
+          892.0
+        ]
+      ],
+      "group_id": null,
+      "description": "c10578",
+      "difficult": false,
+      "shape_type": "point",
+      "flags": {},
+      "attributes": {},
+      "kie_linking": []
+    },
+    {
+      "label": "植被",
+      "score": null,
+      "points": [
+        [
+          680.0,
+          801.0
+        ]
+      ],
+      "group_id": null,
+      "description": "c10579",
+      "difficult": false,
+      "shape_type": "point",
+      "flags": {},
+      "attributes": {},
+      "kie_linking": []
+    },
+    {
+      "label": "桥",
+      "score": null,
+      "points": [
+        [
+          401.0,
+          525.0
+        ]
+      ],
+      "group_id": null,
+      "description": "c10580",
+      "difficult": false,
+      "shape_type": "point",
+      "flags": {},
+      "attributes": {},
+      "kie_linking": []
+    },
+    {
+      "label": "未标",
+      "score": null,
+      "points": [
+        [
+          627.0,
+          788.0
+        ]
+      ],
+      "group_id": null,
+      "description": "c10581",
+      "difficult": false,
+      "shape_type": "point",
+      "flags": {},
+      "attributes": {},
+      "kie_linking": []
+    },
+    {
+      "label": "泊位构筑物",
+      "score": null,
+      "points": [
+        [
+          611.0,
+          400.0
+        ]
+      ],
+      "group_id": null,
+      "description": "c10582",
+      "difficult": false,
+      "shape_type": "point",
+      "flags": {},
+      "attributes": {},
+      "kie_linking": []
+    },
+    {
+      "label": "桥",
+      "score": null,
+      "points": [
+        [
+          424.0,
+          445.0
+        ]
+      ],
+      "group_id": null,
+      "description": "c10583",
+      "difficult": false,
+      "shape_type": "point",
+      "flags": {},
+      "attributes": {},
+      "kie_linking": []
+    },
+    {
+      "label": "桥",
+      "score": null,
+      "points": [
+        [
+          419.0,
+          462.0
+        ]
+      ],
+      "group_id": null,
+      "description": "c10584",
+      "difficult": false,
+      "shape_type": "point",
+      "flags": {},
+      "attributes": {},
+      "kie_linking": []
+    }
+  ],
+  "imagePath": "frame_00325.png",
+  "imageData": null,
+  "imageHeight": 1200,
+  "imageWidth": 1200,
+  "description": ""
+}

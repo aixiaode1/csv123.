@@ -1,0 +1,491 @@
+{
+ "version": "2.4.0",
+ "flags": {},
+ "shapes": [
+  {
+   "label": "植被",
+   "points": [
+    [
+     738,
+     661
+    ]
+   ],
+   "group_id": null,
+   "shape_type": "point",
+   "flags": {},
+   "description": "c1499"
+  },
+  {
+   "label": "植被",
+   "points": [
+    [
+     714,
+     604
+    ]
+   ],
+   "group_id": null,
+   "shape_type": "point",
+   "flags": {},
+   "description": "c1500"
+  },
+  {
+   "label": "植被",
+   "points": [
+    [
+     699,
+     581
+    ]
+   ],
+   "group_id": null,
+   "shape_type": "point",
+   "flags": {},
+   "description": "c1501"
+  },
+  {
+   "label": "植被",
+   "points": [
+    [
+     679,
+     538
+    ]
+   ],
+   "group_id": null,
+   "shape_type": "point",
+   "flags": {},
+   "description": "c1502"
+  },
+  {
+   "label": "岸壁",
+   "points": [
+    [
+     484,
+     619
+    ]
+   ],
+   "group_id": null,
+   "shape_type": "point",
+   "flags": {},
+   "description": "c1503"
+  },
+  {
+   "label": "岸壁",
+   "points": [
+    [
+     741,
+     531
+    ]
+   ],
+   "group_id": null,
+   "shape_type": "point",
+   "flags": {},
+   "description": "c1504"
+  },
+  {
+   "label": "植被",
+   "points": [
+    [
+     763,
+     696
+    ]
+   ],
+   "group_id": null,
+   "shape_type": "point",
+   "flags": {},
+   "description": "c1505"
+  },
+  {
+   "label": "植被",
+   "points": [
+    [
+     755,
+     609
+    ]
+   ],
+   "group_id": null,
+   "shape_type": "point",
+   "flags": {},
+   "description": "c1506"
+  },
+  {
+   "label": "植被",
+   "points": [
+    [
+     727,
+     585
+    ]
+   ],
+   "group_id": null,
+   "shape_type": "point",
+   "flags": {},
+   "description": "c1507"
+  },
+  {
+   "label": "植被",
+   "points": [
+    [
+     433,
+     538
+    ]
+   ],
+   "group_id": null,
+   "shape_type": "point",
+   "flags": {},
+   "description": "c1508"
+  },
+  {
+   "label": "植被",
+   "points": [
+    [
+     492,
+     612
+    ]
+   ],
+   "group_id": null,
+   "shape_type": "point",
+   "flags": {},
+   "description": "c1509"
+  },
+  {
+   "label": "植被",
+   "points": [
+    [
+     501,
+     639
+    ]
+   ],
+   "group_id": null,
+   "shape_type": "point",
+   "flags": {},
+   "description": "c1510"
+  },
+  {
+   "label": "植被",
+   "points": [
+    [
+     508,
+     663
+    ]
+   ],
+   "group_id": null,
+   "shape_type": "point",
+   "flags": {},
+   "description": "c1511"
+  },
+  {
+   "label": "植被",
+   "points": [
+    [
+     757,
+     702
+    ]
+   ],
+   "group_id": null,
+   "shape_type": "point",
+   "flags": {},
+   "description": "c1512"
+  },
+  {
+   "label": "植被",
+   "points": [
+    [
+     779,
+     674
+    ]
+   ],
+   "group_id": null,
+   "shape_type": "point",
+   "flags": {},
+   "description": "c1513"
+  },
+  {
+   "label": "植被",
+   "points": [
+    [
+     781,
+     625
+    ]
+   ],
+   "group_id": null,
+   "shape_type": "point",
+   "flags": {},
+   "description": "c1514"
+  },
+  {
+   "label": "植被",
+   "points": [
+    [
+     679,
+     523
+    ]
+   ],
+   "group_id": null,
+   "shape_type": "point",
+   "flags": {},
+   "description": "c1515"
+  },
+  {
+   "label": "植被",
+   "points": [
+    [
+     446,
+     478
+    ]
+   ],
+   "group_id": null,
+   "shape_type": "point",
+   "flags": {},
+   "description": "c1516"
+  },
+  {
+   "label": "植被",
+   "points": [
+    [
+     471,
+     520
+    ]
+   ],
+   "group_id": null,
+   "shape_type": "point",
+   "flags": {},
+   "description": "c1517"
+  },
+  {
+   "label": "植被",
+   "points": [
+    [
+     423,
+     545
+    ]
+   ],
+   "group_id": null,
+   "shape_type": "point",
+   "flags": {},
+   "description": "c1518"
+  },
+  {
+   "label": "植被",
+   "points": [
+    [
+     464,
+     593
+    ]
+   ],
+   "group_id": null,
+   "shape_type": "point",
+   "flags": {},
+   "description": "c1519"
+  },
+  {
+   "label": "植被",
+   "points": [
+    [
+     472,
+     728
+    ]
+   ],
+   "group_id": null,
+   "shape_type": "point",
+   "flags": {},
+   "description": "c1520"
+  },
+  {
+   "label": "植被",
+   "points": [
+    [
+     784,
+     661
+    ]
+   ],
+   "group_id": null,
+   "shape_type": "point",
+   "flags": {},
+   "description": "c1521"
+  },
+  {
+   "label": "植被",
+   "points": [
+    [
+     843,
+     614
+    ]
+   ],
+   "group_id": null,
+   "shape_type": "point",
+   "flags": {},
+   "description": "c1522"
+  },
+  {
+   "label": "未标",
+   "points": [
+    [
+     682,
+     504
+    ]
+   ],
+   "group_id": null,
+   "shape_type": "point",
+   "flags": {},
+   "description": "c1523"
+  },
+  {
+   "label": "植被",
+   "points": [
+    [
+     681,
+     352
+    ]
+   ],
+   "group_id": null,
+   "shape_type": "point",
+   "flags": {},
+   "description": "c1524"
+  },
+  {
+   "label": "植被",
+   "points": [
+    [
+     428,
+     513
+    ]
+   ],
+   "group_id": null,
+   "shape_type": "point",
+   "flags": {},
+   "description": "c1525"
+  },
+  {
+   "label": "岸壁",
+   "points": [
+    [
+     479,
+     754
+    ]
+   ],
+   "group_id": null,
+   "shape_type": "point",
+   "flags": {},
+   "description": "c1526"
+  },
+  {
+   "label": "植被",
+   "points": [
+    [
+     488,
+     791
+    ]
+   ],
+   "group_id": null,
+   "shape_type": "point",
+   "flags": {},
+   "description": "c1527"
+  },
+  {
+   "label": "植被",
+   "points": [
+    [
+     726,
+     531
+    ]
+   ],
+   "group_id": null,
+   "shape_type": "point",
+   "flags": {},
+   "description": "c1528"
+  },
+  {
+   "label": "植被",
+   "points": [
+    [
+     618,
+     405
+    ]
+   ],
+   "group_id": null,
+   "shape_type": "point",
+   "flags": {},
+   "description": "c1529"
+  },
+  {
+   "label": "未标",
+   "points": [
+    [
+     322,
+     124
+    ]
+   ],
+   "group_id": null,
+   "shape_type": "point",
+   "flags": {},
+   "description": "c1530"
+  },
+  {
+   "label": "岸壁",
+   "points": [
+    [
+     780,
+     726
+    ]
+   ],
+   "group_id": null,
+   "shape_type": "point",
+   "flags": {},
+   "description": "c1531"
+  },
+  {
+   "label": "岸壁",
+   "points": [
+    [
+     688,
+     401
+    ]
+   ],
+   "group_id": null,
+   "shape_type": "point",
+   "flags": {},
+   "description": "c1532"
+  },
+  {
+   "label": "岸壁",
+   "points": [
+    [
+     685,
+     401
+    ]
+   ],
+   "group_id": null,
+   "shape_type": "point",
+   "flags": {},
+   "description": "c1533"
+  },
+  {
+   "label": "岸壁",
+   "points": [
+    [
+     627,
+     404
+    ]
+   ],
+   "group_id": null,
+   "shape_type": "point",
+   "flags": {},
+   "description": "c1534"
+  },
+  {
+   "label": "动态漂浮物",
+   "points": [
+    [
+     701,
+     672
+    ]
+   ],
+   "group_id": null,
+   "shape_type": "point",
+   "flags": {},
+   "description": "c1535"
+  }
+ ],
+ "imagePath": "frame_00048.png",
+ "imageData": null,
+ "imageHeight": 1200,
+ "imageWidth": 1200
+}

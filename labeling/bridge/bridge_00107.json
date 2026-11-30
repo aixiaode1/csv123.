@@ -1,0 +1,101 @@
+{
+ "version": "2.4.0",
+ "flags": {},
+ "shapes": [
+  {
+   "label": "桥",
+   "points": [
+    [
+     7,
+     356
+    ]
+   ],
+   "group_id": null,
+   "shape_type": "point",
+   "flags": {},
+   "description": "c3380"
+  },
+  {
+   "label": "植被",
+   "points": [
+    [
+     767,
+     20
+    ]
+   ],
+   "group_id": null,
+   "shape_type": "point",
+   "flags": {},
+   "description": "c3389"
+  },
+  {
+   "label": "桥",
+   "points": [
+    [
+     292,
+     292
+    ]
+   ],
+   "group_id": null,
+   "shape_type": "point",
+   "flags": {},
+   "description": "c3390"
+  },
+  {
+   "label": "植被",
+   "points": [
+    [
+     995,
+     121
+    ]
+   ],
+   "group_id": null,
+   "shape_type": "point",
+   "flags": {},
+   "description": "c3406"
+  },
+  {
+   "label": "植被",
+   "points": [
+    [
+     838,
+     151
+    ]
+   ],
+   "group_id": null,
+   "shape_type": "point",
+   "flags": {},
+   "description": "c3407"
+  },
+  {
+   "label": "植被",
+   "points": [
+    [
+     70,
+     345
+    ]
+   ],
+   "group_id": null,
+   "shape_type": "point",
+   "flags": {},
+   "description": "c3408"
+  },
+  {
+   "label": "桥",
+   "points": [
+    [
+     923,
+     37
+    ]
+   ],
+   "group_id": null,
+   "shape_type": "point",
+   "flags": {},
+   "description": "c3411"
+  }
+ ],
+ "imagePath": "bridge_00107.png",
+ "imageData": null,
+ "imageHeight": 674,
+ "imageWidth": 1423
+}
